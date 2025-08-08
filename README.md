@@ -1,25 +1,83 @@
+# Medical Image Processing API
+
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+[![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?logo=nestjs&logoColor=white)](https://nestjs.com/)
+[![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Prisma](https://img.shields.io/badge/Prisma-3982CE?logo=prisma&logoColor=white)](https://www.prisma.io/)
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Descripción
+
+API para la gestión y procesamiento de imágenes médicas. Este sistema permite almacenar, organizar y procesar imágenes médicas, así como gestionar las anotaciones y segmentaciones resultantes del análisis de dichas imágenes.
+
+## Características Principales
+
+- **Gestión de Imágenes Médicas**: Almacenamiento y recuperación de imágenes médicas con metadatos asociados.
+- **Anotaciones**: Capacidad para añadir y gestionar anotaciones sobre las imágenes médicas.
+- **Segmentación**: Procesamiento de imágenes para la identificación y extracción de regiones de interés.
+- **API RESTful**: Interfaz de programación de aplicaciones basada en REST para integración con otros sistemas.
+- **Base de Datos**: Almacenamiento seguro y eficiente de metadatos e información de procesamiento.
+
+## Requisitos Previos
+
+- Node.js (v14 o superior)
+- npm o yarn
+- MySQL
+- Prisma CLI (instalación global recomendada)
+
+## Instalación
+
+1. Clonar el repositorio:
+   ```bash
+   git clone [URL_DEL_REPOSITORIO]
+   cd image-processing
+   ```
+
+2. Instalar dependencias:
+   ```bash
+   npm install
+   ```
+
+3. Configurar variables de entorno:
+   ```bash
+   cp .env.example .env
+   # Editar el archivo .env con tus credenciales
+   ```
+
+4. Ejecutar migraciones:
+   ```bash
+   npx prisma migrate dev --name init
+   ```
+
+## Uso
+
+1. Iniciar el servidor en modo desarrollo:
+   ```bash
+   npm run start:dev
+   ```
+
+2. La API estará disponible en `http://localhost:3002`
+
+## Documentación de la API
+
+La documentación de la API está disponible en `/api` cuando el servidor está en ejecución.
+
+## Estructura del Proyecto
+
+```
+src/
+├── image-annotation/           # Módulo principal de anotación de imágenes
+│   ├── app/                    # Casos de uso
+│   ├── domain/                 # Entidades y puertos
+│   └── infrastructure/         # Implementaciones concretas
+└── main.ts                    # Punto de entrada de la aplicación
+```
+
+## Licencia
+
+Este proyecto está bajo la Licencia MIT.
 
 ## Description
 

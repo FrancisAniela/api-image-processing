@@ -12,9 +12,10 @@ model annotations {
   id            Int             @id @default(autoincrement())
   name          String?         @db.VarChar(100)
   description   String?         @db.VarChar(1000)
-  path          String?         @db.VarChar(100)
+  path          String?         @db.VarChar(1000)
   image_id      Int
   origin        Int
+  type          String?         @db.VarChar(100)
   images        images          @relation(fields: [image_id], references: [id], onUpdate: Restrict, map: "annotations_image_FK")
   segmentations segmentations[] @ignore
 
@@ -24,7 +25,7 @@ model annotations {
 model images {
   id            Int             @id @default(autoincrement())
   uuid          String          @db.VarChar(36)
-  path          String?         @db.VarChar(100)
+  path          String?         @db.VarChar(500)
   origin        String?         @default("TCGA") @db.VarChar(100)
   subject_id    Int?
   type          Int
@@ -33,7 +34,7 @@ model images {
   annotations   annotations[]
   subjects      subjects?       @relation(fields: [subject_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "images_subjects_FK")
   process       process[]
-  segmentations segmentations[]
+  segmentations segmentations[] @ignore
 
   @@index([subject_id], map: "images_subjects_FK")
 }
@@ -42,10 +43,10 @@ model process {
   id         Int       @id @default(autoincrement())
   type       Int?
   status     Int?
-  images_id  Int?
+  images_id  Int
   start_date DateTime  @default(dbgenerated("(utc_time())")) @db.DateTime(0)
   end_date   DateTime? @db.DateTime(0)
-  images     images?   @relation(fields: [images_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "process_images_FK")
+  images     images    @relation(fields: [images_id], references: [id], onUpdate: Restrict, map: "process_images_FK")
 
   @@index([images_id], map: "process_images_FK")
 }
@@ -54,13 +55,13 @@ model process {
 model segmentations {
   id            Int?
   type          Int
-  annotation_id Int?
-  name          String?      @db.VarChar(100)
-  path          String?      @db.VarChar(100)
-  observation   String?      @db.VarChar(100)
+  annotation_id Int
+  name          String?     @db.VarChar(100)
+  path          String?     @db.VarChar(100)
+  observation   String?     @db.VarChar(100)
   image_id      Int
-  annotations   annotations? @relation(fields: [annotation_id], references: [id], onDelete: Restrict, onUpdate: Restrict, map: "segmentations_annotations_FK")
-  images        images       @relation(fields: [image_id], references: [id], onUpdate: Restrict, map: "segmentations_images_FK")
+  annotations   annotations @relation(fields: [annotation_id], references: [id], onUpdate: Restrict, map: "segmentations_annotations_FK")
+  images        images      @relation(fields: [image_id], references: [id], onUpdate: Restrict, map: "segmentations_images_FK")
 
   @@index([image_id], map: "segmentations_images_FK")
   @@index([annotation_id], map: "segmentations_annotations_FK")
